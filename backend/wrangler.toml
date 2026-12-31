@@ -1,0 +1,8 @@
+name = "ahmed-store-api"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ahmed-store-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
