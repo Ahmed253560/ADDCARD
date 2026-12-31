@@ -20,6 +20,19 @@ section{padding:36px 0}.section-head{display:flex;justify-content:space-between;
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;margin-top:35px}.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:repeat(2,1fr)}.usdt,.steps{grid-template-columns:1fr}.navlinks{display:none}.section-head{display:block}.hero-card{max-width:520px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.hero h1{font-size:39px}}
+
+.orderbox{background:linear-gradient(145deg,#1b2240,#151a30);border:1px solid var(--line);border-radius:20px;padding:24px}
+.orderform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-weight:800;font-size:14px}
+.field input,.field select{width:100%;background:#0d1226;color:var(--text);border:1px solid #39446d;border-radius:11px;padding:13px;font:500 15px Tajawal}
+.field.full{grid-column:1/-1}
+.formhint{color:var(--muted);font-size:13px;line-height:1.7}
+.formresult{display:none;margin-top:15px;padding:15px;background:#102c2a;border:1px solid #28665b;border-radius:12px;line-height:1.7}
+.formresult textarea{width:100%;min-height:150px;margin-top:10px;background:#0d1720;color:var(--text);border:1px solid #28665b;border-radius:10px;padding:12px;font:14px Tajawal}
+.formactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn.secondary{background:#2a3357;color:var(--text)}
+@media(max-width:650px){.orderform{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -41,6 +54,21 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <article class="card"><div class="appicon">➕</div><h3>تطبيقات أخرى</h3><p>أرسل اسم التطبيق والباقة المطلوبة لنتحقق من توفرها.</p><span class="price">اسأل عن التطبيق</span></article>
 </div></section>
 
+
+<section id="order">
+<div class="section-head"><div><h2>إنشاء طلب شحن</h2><p>املأ البيانات لإنشاء رسالة جاهزة ترسلها إلى خدمة العملاء.</p></div></div>
+<div class="orderbox">
+<form id="orderForm" class="orderform">
+<div class="field"><label for="appName">التطبيق</label><select id="appName" required><option value="">اختر التطبيق</option><option>Likee</option><option>TikTok</option><option>SoulChill</option><option>Yalla</option><option>BIGO LIVE</option><option>Poppo Live</option><option>WePlay</option><option>Hago</option><option>تطبيق آخر</option></select></div>
+<div class="field"><label for="packageName">الباقة أو الكمية</label><input id="packageName" required maxlength="100" placeholder="مثال: 1000 ماسة / اسم الباقة"></div>
+<div class="field"><label for="playerId">معرّف الحساب داخل التطبيق (UID)</label><input id="playerId" required maxlength="100" placeholder="أدخل UID فقط، وليس كلمة المرور"></div>
+<div class="field"><label for="region">الدولة / المنطقة (إن لزم)</label><input id="region" maxlength="60" placeholder="مثال: تركيا"></div>
+<div class="field full"><label for="customerNote">ملاحظات إضافية (اختياري)</label><input id="customerNote" maxlength="250" placeholder="أي تفاصيل تساعد في تحديد الباقة"></div>
+<div class="field full"><p class="formhint">لا تكتب كلمة مرورك أو رمز التحقق أو العبارة السرية للمحفظة. هذا النموذج لا يرسل الطلب تلقائياً ولا يستلم أي دفعة؛ بل ينشئ نصاً لتراجعه وتنسخه إلى قناة التواصل الرسمية بعد اعتمادها.</p></div>
+<div class="field full"><button class="btn" type="submit">إنشاء رسالة الطلب</button></div>
+</form>
+<div id="formResult" class="formresult" aria-live="polite"><b>تم تجهيز نص الطلب للمراجعة:</b><textarea id="requestText" readonly></textarea><div class="formactions"><button type="button" class="btn" id="copyRequest">نسخ الرسالة</button><button type="button" class="btn secondary" id="shareRequest">مشاركة الرسالة</button></div><p class="formhint" id="copyStatus">راجع البيانات قبل إرسالها. لم يتم إرسال طلب إلى المتجر.</p></div>
+</div></section>
 <section id="usdt"><div class="section-head"><div><h2>USDT والشبكات</h2><p>معلومات تعريفية عن الشبكات فقط في هذه المرحلة.</p></div></div><div class="usdt">
 <div class="network"><h3>🟢 USDT — TRC20</h3><p>شبكة TRON. تأكد دائماً من اختيار الشبكة نفسها عند التحويل.</p><div class="status">الطلبات والتحويلات غير مفعّلة حالياً</div></div>
 <div class="network"><h3>🟡 USDT — BEP20</h3><p>شبكة BNB Smart Chain. لا ترسل أموالاً إلى أي عنوان غير موثّق.</p><div class="status">الطلبات والتحويلات غير مفعّلة حالياً</div></div>
@@ -50,4 +78,28 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></main>
 <footer><div class="wrap footerrow"><span>© <span id="year"></span> AHMED STORE</span><span>الأسعار والتوفر تخضع لتأكيد المورد قبل قبول أي طلب.</span></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script>
+const orderForm=document.getElementById("orderForm");
+const resultBox=document.getElementById("formResult");
+const requestText=document.getElementById("requestText");
+const copyStatus=document.getElementById("copyStatus");
+orderForm.addEventListener("submit",function(event){
+ event.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const lines=["طلب شحن جديد — AHMED STORE","التطبيق: "+v("appName"),"الباقة: "+v("packageName"),"UID: "+v("playerId"),"الدولة/المنطقة: "+(v("region")||"غير محددة"),"ملاحظات: "+(v("customerNote")||"لا يوجد"),"يرجى تأكيد السعر والتوفر قبل الدفع."];
+ requestText.value=lines.join("\n");
+ resultBox.style.display="block";
+ copyStatus.textContent="راجع البيانات قبل إرسالها. لم يتم إرسال طلب إلى المتجر.";
+ resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("copyRequest").addEventListener("click",async function(){
+ try{await navigator.clipboard.writeText(requestText.value);copyStatus.textContent="تم نسخ نص الطلب. أرسله بنفسك إلى قناة التواصل الرسمية.";}
+ catch(e){requestText.focus();requestText.select();copyStatus.textContent="تعذر النسخ التلقائي؛ حدّد النص وانسخه يدوياً.";}
+});
+document.getElementById("shareRequest").addEventListener("click",async function(){
+ if(navigator.share){try{await navigator.share({title:"طلب شحن — AHMED STORE",text:requestText.value});}catch(e){}}
+ else{copyStatus.textContent="المشاركة غير متاحة في هذا المتصفح؛ استخدم زر نسخ الرسالة.";}
+});
+</script>
 </body></html>
