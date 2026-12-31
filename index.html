@@ -84,13 +84,30 @@ const orderForm=document.getElementById("orderForm");
 const resultBox=document.getElementById("formResult");
 const requestText=document.getElementById("requestText");
 const copyStatus=document.getElementById("copyStatus");
-orderForm.addEventListener("submit",function(event){
+// اتركه فارغاً حتى تنشر Worker وتضبط ALLOWED_ORIGIN وADMIN_TOKEN على Cloudflare.
+const ORDER_API_URL = "";
+orderForm.addEventListener("submit",async function(event){
  event.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const lines=["طلب شحن جديد — AHMED STORE","التطبيق: "+v("appName"),"الباقة: "+v("packageName"),"UID: "+v("playerId"),"الدولة/المنطقة: "+(v("region")||"غير محددة"),"ملاحظات: "+(v("customerNote")||"لا يوجد"),"يرجى تأكيد السعر والتوفر قبل الدفع."];
+ const payload={app:v("appName"),package:v("packageName"),uid:v("playerId"),region:v("region"),note:v("customerNote")};
+ const lines=["طلب شحن جديد — AHMED STORE","التطبيق: "+payload.app,"الباقة: "+payload.package,"UID: "+payload.uid,"الدولة/المنطقة: "+(payload.region||"غير محددة"),"ملاحظات: "+(payload.note||"لا يوجد"),"يرجى تأكيد السعر والتوفر قبل الدفع."];
  requestText.value=lines.join("\n");
  resultBox.style.display="block";
- copyStatus.textContent="راجع البيانات قبل إرسالها. لم يتم إرسال طلب إلى المتجر.";
+ if(ORDER_API_URL){
+  copyStatus.textContent="جارٍ إرسال الطلب إلى خادم المتجر...";
+  try{
+   const response=await fetch(ORDER_API_URL.replace(/\/$/,"")+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const data=await response.json();
+   if(!response.ok) throw new Error(data.error||"تعذر إرسال الطلب");
+   copyStatus.textContent="وصل طلبك إلى المتجر للمراجعة اليدوية. رقم الطلب: "+data.id+" — لم يتم استلام أي دفعة.";
+   document.getElementById("copyRequest").style.display="none";
+   document.getElementById("shareRequest").style.display="none";
+  }catch(error){copyStatus.textContent="لم نتمكن من إرسال الطلب إلى الخادم: "+error.message+". يمكنك نسخ النص والاحتفاظ به، ولم يتم تسجيل الطلب.";}
+ }else{
+  copyStatus.textContent="النموذج غير مربوط بالخادم بعد. هذه مسودة فقط ولم يتم إرسال أو تسجيل الطلب.";
+  document.getElementById("copyRequest").style.display="";
+  document.getElementById("shareRequest").style.display="";
+ }
  resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 document.getElementById("copyRequest").addEventListener("click",async function(){
