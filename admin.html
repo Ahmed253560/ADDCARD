@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إدارة AHMED STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#151a30;--line:#2a3357;--text:#f6f7ff;--muted:#aab2d0;--mint:#55e0bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif}.wrap{width:min(1100px,94%);margin:35px auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}h1{margin:0 0 8px}.muted{color:var(--muted)}input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line);background:#0d1226;color:var(--text)}input{width:100%;margin:8px 0}button{cursor:pointer;background:var(--mint);color:#081a1a;font-weight:800;border:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.order{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:1fr 190px;gap:12px}.pill{color:var(--mint);font-weight:800}.error{color:#ffb7b7}.success{color:var(--mint)}.hidden{display:none}@media(max-width:650px){.order{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<h1>AHMED STORE — لوحة الإدارة</h1><p class="muted">لوحة خاصة لإدارة طلبات شحن التطبيقات. لا توجد وظائف تداول أو مدفوعات USDT.</p>
+<section class="panel" id="login"><h2>تسجيل دخول الإدارة</h2><p class="muted">أدخل رمز الإدارة الذي أنشأته كسرّ على Cloudflare. لا تضعه في GitHub أو تشاركه مع أحد.</p><input id="apiUrl" type="url" placeholder="رابط Worker API، مثال https://ahmed-store-api.username.workers.dev"><input id="token" type="password" autocomplete="current-password" placeholder="رمز الإدارة"><div class="toolbar"><button id="connect">دخول وعرض الطلبات</button></div><p id="loginMsg" class="muted"></p></section>
+<section class="panel hidden" id="dashboard"><div class="toolbar" style="justify-content:space-between;align-items:center"><h2>الطلبات الواردة</h2><button id="refresh">تحديث</button></div><div id="orders"></div></section>
+</main><script>
+let api="",token="";
+const el=id=>document.getElementById(id);
+async function load(){
+ const r=await fetch(api.replace(/\/$/,"")+"/api/admin/orders",{headers:{Authorization:"Bearer "+token}});
+ if(!r.ok) throw new Error(r.status===401?"رمز الإدارة غير صحيح":"تعذر تحميل الطلبات ("+r.status+")");
+ const data=await r.json(); const root=el("orders"); root.replaceChildren();
+ if(!data.orders.length){root.textContent="لا توجد طلبات حتى الآن.";return;}
+ for(const o of data.orders){
+  const card=document.createElement("article");card.className="order";
+  const details=document.createElement("div");
+  const title=document.createElement("strong");title.textContent=o.app+" — "+o.package;
+  const info=document.createElement("p");info.className="muted";info.textContent="UID: "+o.uid+" | المنطقة: "+(o.region||"غير محددة")+" | "+o.created_at;
+  const note=document.createElement("p");note.textContent="ملاحظات: "+(o.note||"لا يوجد");
+  const status=document.createElement("span");status.className="pill";status.textContent="الحالة: "+o.status;
+  details.append(title,info,note,status);
+  const controls=document.createElement("div");const select=document.createElement("select");
+  for(const [v,t] of [["new","جديد"],["checking","قيد المراجعة"],["completed","مكتمل"],["cancelled","ملغي"]]){const op=document.createElement("option");op.value=v;op.textContent=t;op.selected=o.status===v;select.append(op);}
+  const save=document.createElement("button");save.textContent="حفظ الحالة";save.style.marginTop="8px";
+  save.onclick=async()=>{const res=await fetch(api.replace(/\/$/,"")+"/api/admin/orders/"+o.id,{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({status:select.value})});if(!res.ok){alert("تعذر تحديث الحالة");return;}await load();};
+  controls.append(select,save);card.append(details,controls);root.append(card);
+ }
+}
+el("connect").onclick=async()=>{api=el("apiUrl").value.trim();token=el("token").value;if(!api||!token){el("loginMsg").textContent="أدخل رابط الخادم ورمز الإدارة.";return;}try{await load();el("login").classList.add("hidden");el("dashboard").classList.remove("hidden");}catch(e){el("loginMsg").textContent=e.message;el("loginMsg").className="error";}};
+el("refresh").onclick=()=>load().catch(e=>alert(e.message));
+</script></body></html>
