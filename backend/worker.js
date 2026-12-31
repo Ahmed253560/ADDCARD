@@ -15,6 +15,10 @@ function allowedOrigin(request,env) {
   const allowed=(env.ALLOWED_ORIGIN || "").split(",").map(x=>x.trim()).filter(Boolean);
   return allowed.includes(origin) ? origin : "";
 }
+async function hashIp(ip) {
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
 function isAdmin(request,env) {
   const expected=env.ADMIN_TOKEN || "";
   const supplied=(request.headers.get("Authorization") || "").replace(/^Bearer\s+/i,"");
@@ -36,11 +40,12 @@ export default {
    const apps=["Likee","TikTok","SoulChill","Yalla","BIGO LIVE","Poppo Live","WePlay","Hago","تطبيق آخر"];
    if(!apps.includes(app) || !pack || !uid) return json({error:"App, package and UID are required"},400,cors);
    const ip=request.headers.get("CF-Connecting-IP") || "unknown";
-   const recent=await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE ip_hash=? AND created_at >= datetime('now','-10 minutes')").bind(ip).first();
+   const ipHash=await hashIp(ip);
+   const recent=await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE ip_hash=? AND created_at >= datetime('now','-10 minutes')").bind(ipHash).first();
    if((recent?.n || 0)>=5) return json({error:"Too many requests. Try again later."},429,cors);
    const id=crypto.randomUUID();
    await env.DB.prepare("INSERT INTO orders (id,app,package,uid,region,note,status,ip_hash) VALUES (?,?,?,?,?,?,?,?)")
-    .bind(id,app,pack,uid,region,note,"new",ip).run();
+    .bind(id,app,pack,uid,region,note,"new",ipHash).run();
    return json({ok:true,id,message:"Order received for manual review. No payment was taken."},201,cors);
   }
   if(url.pathname==="/api/admin/orders" && request.method==="GET") {
