@@ -2,121 +2,100 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101326">
-<meta name="description" content="AHMED STORE — خدمات شحن التطبيقات الرقمية وطلبات USDT.">
-<title>AHMED STORE | شحن رقمي</title>
+<meta name="theme-color" content="#10111d">
+<meta name="description" content="AHMED STORE — متجر الشحن الرقمي. اطلب باقات تطبيقاتك بسهولة.">
+<title>AHMED STORE | المتجر الرقمي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1020;--panel:#151a30;--panel2:#1b2240;--line:#2a3357;--text:#f6f7ff;--muted:#aab2d0;--mint:#55e0bd;--violet:#9c8cff;--gold:#ffd27d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#24214c 0,transparent 34%),var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.top{border-bottom:1px solid var(--line);background:#0d1020cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}.brand{font-size:23px;font-weight:900;letter-spacing:.4px}.brand b{color:var(--mint)}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(120deg,var(--mint),#9cf3d8);color:#081a1a;font:800 15px Tajawal;cursor:pointer}
-.hero{padding:76px 0 55px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}.eyebrow{color:var(--mint);font-weight:800}.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.13;margin:13px 0}.hero p{color:var(--muted);font-size:18px;line-height:1.8;max-width:650px}.hero-card{background:linear-gradient(145deg,#20274a,#171b32);border:1px solid var(--line);border-radius:25px;padding:26px;box-shadow:0 22px 70px #0004}.coin{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}.coin:last-child{border:0}.coin strong{font-size:19px}.coin small{color:var(--muted)}
-section{padding:36px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#6573ad}.appicon{font-size:30px;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:var(--panel2);margin-bottom:13px}.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}.price{display:inline-block;color:var(--gold);font-weight:800;margin-top:14px;font-size:13px}
-.usdt{display:grid;grid-template-columns:1fr 1fr;gap:16px}.network{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.network h3{margin:0 0 8px}.network p{color:var(--muted);line-height:1.7}.status{color:var(--gold);font-size:13px;font-weight:800}
-.notice{border:1px solid #76613a;background:#332b1d;border-radius:15px;padding:16px;color:#ffe7b4;line-height:1.7;margin-top:18px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.num{color:var(--mint);font-weight:900;font-size:22px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;margin-top:35px}.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:repeat(2,1fr)}.usdt,.steps{grid-template-columns:1fr}.navlinks{display:none}.section-head{display:block}.hero-card{max-width:520px}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.hero h1{font-size:39px}}
-
-.orderbox{background:linear-gradient(145deg,#1b2240,#151a30);border:1px solid var(--line);border-radius:20px;padding:24px}
-.orderform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-weight:800;font-size:14px}
-.field input,.field select{width:100%;background:#0d1226;color:var(--text);border:1px solid #39446d;border-radius:11px;padding:13px;font:500 15px Tajawal}
-.field.full{grid-column:1/-1}
-.formhint{color:var(--muted);font-size:13px;line-height:1.7}
-.formresult{display:none;margin-top:15px;padding:15px;background:#102c2a;border:1px solid #28665b;border-radius:12px;line-height:1.7}
-.formresult textarea{width:100%;min-height:150px;margin-top:10px;background:#0d1720;color:var(--text);border:1px solid #28665b;border-radius:10px;padding:12px;font:14px Tajawal}
-.formactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn.secondary{background:#2a3357;color:var(--text)}
-@media(max-width:650px){.orderform{grid-template-columns:1fr}.field.full{grid-column:auto}}
+:root{--bg:#0c0e18;--panel:#141827;--panel2:#1b2032;--line:#2a3045;--text:#f7f7fb;--muted:#a7aec0;--lime:#c6f36a;--purple:#a99aff;--gold:#f4d28b;--shadow:0 24px 80px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#4a3b7940,transparent 38%),radial-gradient(ellipse at 0% 35%,#c6f36a0c,transparent 32%),var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:10;background:#0c0e18eF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px;font-size:21px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,var(--lime),#86d6b5);display:grid;place-items:center;color:#111827;font-size:20px;box-shadow:0 8px 25px #c6f36a24}.brand span em{font-style:normal;color:var(--lime)}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:var(--lime)}.btn{border:0;border-radius:13px;padding:13px 20px;background:var(--lime);color:#11170a;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.ghost{background:#ffffff0a;border:1px solid #ffffff20;color:var(--text)}
+.hero{padding:82px 0 66px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #c6f36a45;color:var(--lime);background:#c6f36a0d;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:800}.pulse{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px #c6f36a1a}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.08;margin:22px 0 16px;font-weight:900;letter-spacing:-1px}.hero h1 span{color:var(--lime)}.hero p{font-size:18px;line-height:1.9;color:var(--muted);max-width:610px;margin:0 0 27px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-art{min-height:370px;position:relative;display:grid;place-items:center}.orb{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c6f36a55,#a99aff22 52%,transparent 70%);filter:blur(8px)}.showcase{position:relative;width:min(100%,440px);border:1px solid #ffffff1c;border-radius:27px;padding:23px;background:linear-gradient(145deg,#252b40eF,#131827f5);box-shadow:var(--shadow);transform:rotate(-2deg)}.showcase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.showcase-head b{font-size:18px}.showcase-head small{color:var(--muted)}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.mini-app{background:#ffffff08;border:1px solid #ffffff10;border-radius:17px;padding:15px 9px;text-align:center}.mini-app i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border-radius:15px;background:#ffffff0c;font-style:normal;font-size:25px}.mini-app b{font-size:13px}.floating{position:absolute;background:#20283a;border:1px solid #ffffff20;border-radius:15px;padding:12px 16px;box-shadow:var(--shadow);font-weight:800}.floating.one{top:28px;right:-8px;color:var(--lime)}.floating.two{bottom:26px;left:-5px;color:var(--gold)}
+.trustbar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 38px}.trust{border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:17px;display:flex;gap:12px;align-items:center}.trust i{font-style:normal;font-size:22px}.trust b{display:block;font-size:14px}.trust small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+section{padding:48px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.section-title h2{font-size:32px;margin:0 0 5px}.section-title p{color:var(--muted);margin:0;line-height:1.7}.kicker{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.app{position:relative;overflow:hidden;background:linear-gradient(145deg,#1a2030,#121725);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.25s}.app:hover{transform:translateY(-5px);border-color:#c6f36a70;box-shadow:0 15px 40px #0004}.app-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:29px;margin-bottom:15px;background:linear-gradient(145deg,#ffffff16,#ffffff06);border:1px solid #ffffff12}.app h3{margin:0 0 6px;font-size:19px}.app p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px;margin:0}.app-foot{border-top:1px solid #ffffff12;margin-top:15px;padding-top:13px;display:flex;justify-content:space-between;align-items:center}.app-foot small{color:var(--gold);font-weight:800}.app-foot button{background:none;border:0;color:var(--lime);font-weight:900;cursor:pointer}
+.order-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:22px;align-items:stretch}.order-info{border:1px solid #c6f36a38;border-radius:22px;padding:25px;background:radial-gradient(circle at 90% 0%,#c6f36a19,transparent 50%),#141a25}.order-info h3{font-size:25px;margin:14px 0 10px}.order-info p{color:var(--muted);line-height:1.85}.safe-list{padding:0;margin:22px 0 0;list-style:none}.safe-list li{padding:10px 0;border-top:1px solid #ffffff12;color:#dce1ee;font-size:14px}.safe-list li:before{content:'✓';color:var(--lime);font-weight:900;margin-left:9px}
+.formbox{background:linear-gradient(145deg,#1a2030,#121725);border:1px solid var(--line);border-radius:22px;padding:25px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:14px;font-weight:800}.field input,.field select{width:100%;border:1px solid #343c53;border-radius:12px;background:#0c1120;color:var(--text);padding:14px;outline:none}.field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c6f36a16}.hint{font-size:12px;color:var(--muted);line-height:1.7}.form-result{display:none;margin-top:17px;border:1px solid #c6f36a60;background:#c6f36a0c;border-radius:14px;padding:16px;line-height:1.8}.form-result textarea{width:100%;min-height:130px;margin:10px 0;background:#0b101c;color:white;border:1px solid var(--line);border-radius:10px;padding:12px}.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:21px;border:1px solid var(--line);background:#ffffff05;border-radius:18px}.how-card strong{font-size:28px;color:var(--lime)}.how-card h3{margin:10px 0 5px}.how-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.crypto-note{border:1px solid #705d35;background:#2b251a;border-radius:16px;padding:17px;color:#f3dfb8;line-height:1.8;font-size:13px}.crypto-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.crypto-card{border:1px solid var(--line);border-radius:18px;background:#ffffff05;padding:19px}.crypto-card b{font-size:17px}.crypto-card p{color:var(--muted);line-height:1.7;margin-bottom:0}
+footer{margin-top:35px;border-top:1px solid #ffffff14;padding:28px 0;color:var(--muted);font-size:13px}.footrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.mobile-order{display:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:12px;padding-top:58px}.hero-art{min-height:340px}.apps{grid-template-columns:repeat(3,1fr)}.order-layout{grid-template-columns:1fr}.trustbar{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:650px){.nav{height:66px}.links{display:none}.nav>.btn{padding:10px 14px;font-size:13px}.hero{padding:45px 0 25px}.hero h1{font-size:46px}.hero p{font-size:16px}.hero-art{min-height:310px}.showcase{padding:17px}.orb{width:250px;height:250px}.floating.one{right:0}.floating.two{left:0}.trustbar{grid-template-columns:1fr}.apps{grid-template-columns:repeat(2,1fr);gap:10px}.app{padding:15px}.app-icon{width:50px;height:50px}.section-title{display:block}.section-title h2{font-size:27px}.formgrid,.crypto-grid,.how{grid-template-columns:1fr}.field.full{grid-column:auto}.formbox,.order-info{padding:19px}.mobile-order{display:block;position:fixed;bottom:12px;right:4%;left:4%;z-index:9;box-shadow:0 10px 40px #0009}.mobile-order .btn{width:100%}footer{padding-bottom:90px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#"><b>AHMED</b> STORE</a><nav class="navlinks"><a href="#apps">شحن التطبيقات</a><a href="#order">إنشاء طلب</a><a href="#usdt">USDT</a><a href="#how">طريقة الطلب</a></nav><a class="btn" href="#order">اطلب الآن</a></div></header>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#"><span class="brandmark">A</span><span><em>AHMED</em> STORE</span></a>
+<nav class="links"><a href="#apps">التطبيقات</a><a href="#order">اطلب شحنتك</a><a href="#how">كيف نعمل</a><a href="#about">عن المتجر</a></nav>
+<a class="btn" href="#order">ابدأ طلبك <span>←</span></a>
+</div></header>
 <main>
 <div class="wrap">
-<section class="hero"><div><div class="eyebrow">خدمات رقمية • طلبات سهلة • دعم مباشر</div><h1>كل خدماتك الرقمية<br><span style="color:var(--mint)">في مكان واحد</span></h1><p>متجر AHMED STORE قيد التجهيز لتوفير شحن تطبيقات الدردشة والصوت، مع كتالوج واضح وطلب مباشر ومراجعة لكل عملية قبل تنفيذها.</p><a class="btn" href="#apps">اكتشف التطبيقات</a></div>
-<aside class="hero-card"><div class="eyebrow">خدمات المتجر</div><div class="coin"><div><strong>🎙️ شحن تطبيقات</strong><br><small>باقات ورصيد وماسات</small></div><b>01</b></div><div class="coin"><div><strong>💵 معلومات USDT</strong><br><small>TRC20 وBEP20</small></div><b>02</b></div><div class="coin"><div><strong>🧾 متابعة الطلب</strong><br><small>مراجعة يدوية قبل التنفيذ</small></div><b>03</b></div></aside></section>
-
-<section id="apps"><div class="section-head"><div><h2>شحن التطبيقات</h2><p>اختر التطبيق لطلب السعر وتأكيد توفر الباقة.</p></div></div><div class="grid">
-<article class="card"><div class="appicon">💜</div><h3>Likee</h3><p>شحن الماسات والرصيد حسب الباقات المتاحة لدى المورد.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🎵</div><h3>TikTok</h3><p>طلب شحن العملات والهدايا الرقمية وفق شروط المنطقة.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🎧</div><h3>SoulChill</h3><p>شحن العملات والباقات للحسابات المدعومة.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🎙️</div><h3>Yalla</h3><p>خدمات شحن للتطبيق عند توفر مورد موثوق.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">📹</div><h3>BIGO LIVE</h3><p>باقات الشحن حسب الدولة ونوع الحساب.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🪩</div><h3>Poppo Live</h3><p>التحقق من الباقات والسعر قبل قبول الطلب.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🎮</div><h3>WePlay</h3><p>شحن العملات والعناصر الرقمية عند توفرها.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">🎲</div><h3>Hago</h3><p>خدمات شحن التطبيق وفق قائمة المورد.</p><span class="price">السعر عند الطلب</span></article>
-<article class="card"><div class="appicon">➕</div><h3>تطبيقات أخرى</h3><p>أرسل اسم التطبيق والباقة المطلوبة لنتحقق من توفرها.</p><span class="price">اسأل عن التطبيق</span></article>
+<section class="hero">
+<div><div class="tag"><span class="pulse"></span> متجر الشحن الرقمي • تجربة سهلة</div>
+<h1>عالمك الرقمي<br><span>بلمسة واحدة.</span></h1>
+<p>كل ما تحتاجه لشحن تطبيقاتك المفضلة في مكان واحد. اختر التطبيق والباقة، وأرسل تفاصيل طلبك لمراجعته وتأكيد السعر والتوفر.</p>
+<div class="hero-actions"><a class="btn" href="#order">اطلب شحنتك الآن <span>↙</span></a><a class="btn ghost" href="#apps">استكشف التطبيقات</a></div>
+</div>
+<div class="hero-art"><div class="orb"></div><div class="showcase"><div class="showcase-head"><div><b>خدماتنا الرقمية</b><br><small>اختياراتك المفضلة في مكان واحد</small></div><span style="color:var(--lime);font-size:25px">✦</span></div><div class="mini-grid">
+<div class="mini-app"><i>💜</i><b>Likee</b></div><div class="mini-app"><i>🎵</i><b>TikTok</b></div><div class="mini-app"><i>🎧</i><b>SoulChill</b></div><div class="mini-app"><i>🎙️</i><b>Yalla</b></div><div class="mini-app"><i>📹</i><b>BIGO</b></div><div class="mini-app"><i>🪩</i><b>Poppo</b></div>
+</div></div><div class="floating one">✦ طلب سهل وسريع</div><div class="floating two">دعم ومراجعة يدوية</div></div>
+</section>
+<div class="trustbar"><div class="trust"><i>🛡️</i><div><b>طلب آمن</b><small>لا نطلب كلمات مرورك</small></div></div><div class="trust"><i>⚡</i><div><b>خطوات واضحة</b><small>تفاصيل الطلب أمامك</small></div></div><div class="trust"><i>💬</i><div><b>تأكيد قبل التنفيذ</b><small>السعر والتوفر أولاً</small></div></div></div>
+<section id="apps"><div class="section-title"><div><div class="kicker">اختر ما تحب</div><h2>تطبيقاتك المفضلة</h2><p>اختر التطبيق ثم املأ نموذج الطلب. الأسعار تُؤكد قبل اعتماد أي عملية.</p></div></div>
+<div class="apps">
+<article class="app"><div class="app-icon">💜</div><h3>Likee</h3><p>باقات الماسات والرصيد حسب التوفر.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="Likee">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🎵</div><h3>TikTok</h3><p>شحن العملات والباقات المتاحة.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="TikTok">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🎧</div><h3>SoulChill</h3><p>باقات العملات والكريستال.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="SoulChill">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🎙️</div><h3>Yalla</h3><p>رصيد وباقات التطبيق عند توفرها.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="Yalla">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">📹</div><h3>BIGO LIVE</h3><p>باقات الشحن حسب المنطقة.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="BIGO LIVE">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🪩</div><h3>Poppo Live</h3><p>عملات وباقات Poppo المتاحة.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="Poppo Live">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🎮</div><h3>WePlay</h3><p>خدمات شحن الحساب حسب التوفر.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="WePlay">اطلب ←</button></div></article>
+<article class="app"><div class="app-icon">🎲</div><h3>Hago</h3><p>باقات وعناصر رقمية متاحة.</p><div class="app-foot"><small>السعر عند الطلب</small><button data-app="Hago">اطلب ←</button></div></article>
 </div></section>
-
-
-<section id="order">
-<div class="section-head"><div><h2>إنشاء طلب شحن</h2><p>املأ البيانات لإنشاء رسالة جاهزة ترسلها إلى خدمة العملاء.</p></div></div>
-<div class="orderbox">
-<form id="orderForm" class="orderform">
+<section id="order"><div class="section-title"><div><div class="kicker">ابدأ من هنا</div><h2>اطلب شحنتك</h2><p>املأ المعلومات الصحيحة وسنجهز طلبك للمراجعة.</p></div></div>
+<div class="order-layout">
+<aside class="order-info"><div class="tag">AHMED STORE</div><h3>طلبك يبدأ بخطوة بسيطة.</h3><p>حدد التطبيق والباقة، وأدخل معرّف حسابك داخل التطبيق (UID). راجع التفاصيل قبل إرسالها.</p><ul class="safe-list"><li>لا نحتاج كلمة مرور الحساب.</li><li>لا تشارك رمز التحقق مع أي شخص.</li><li>تأكد من صحة UID قبل اعتماد الطلب.</li><li>السعر والتوفر يؤكدان قبل أي دفع.</li></ul></aside>
+<div class="formbox"><form id="orderForm" class="formgrid">
 <div class="field"><label for="appName">التطبيق</label><select id="appName" required><option value="">اختر التطبيق</option><option>Likee</option><option>TikTok</option><option>SoulChill</option><option>Yalla</option><option>BIGO LIVE</option><option>Poppo Live</option><option>WePlay</option><option>Hago</option><option>تطبيق آخر</option></select></div>
-<div class="field"><label for="packageName">الباقة أو الكمية</label><input id="packageName" required maxlength="100" placeholder="مثال: 1000 ماسة / اسم الباقة"></div>
-<div class="field"><label for="playerId">معرّف الحساب داخل التطبيق (UID)</label><input id="playerId" required maxlength="100" placeholder="أدخل UID فقط، وليس كلمة المرور"></div>
-<div class="field"><label for="region">الدولة / المنطقة (إن لزم)</label><input id="region" maxlength="60" placeholder="مثال: تركيا"></div>
-<div class="field full"><label for="customerNote">ملاحظات إضافية (اختياري)</label><input id="customerNote" maxlength="250" placeholder="أي تفاصيل تساعد في تحديد الباقة"></div>
-<div class="field full"><p class="formhint">لا تكتب كلمة مرورك أو رمز التحقق أو العبارة السرية للمحفظة. هذا النموذج لا يرسل الطلب تلقائياً ولا يستلم أي دفعة؛ بل ينشئ نصاً لتراجعه وتنسخه إلى قناة التواصل الرسمية بعد اعتمادها.</p></div>
-<div class="field full"><button class="btn" type="submit">إنشاء رسالة الطلب</button></div>
+<div class="field"><label for="packageName">الباقة أو الكمية</label><input id="packageName" required maxlength="100" placeholder="مثال: 1000 ماسة"></div>
+<div class="field"><label for="playerId">معرّف الحساب UID</label><input id="playerId" required maxlength="100" placeholder="أدخل UID فقط"></div>
+<div class="field"><label for="region">الدولة / المنطقة</label><input id="region" maxlength="60" placeholder="مثال: تركيا"></div>
+<div class="field full"><label for="customerNote">ملاحظات (اختياري)</label><input id="customerNote" maxlength="250" placeholder="أي تفاصيل إضافية"></div>
+<div class="field full"><p class="hint">هذا النموذج في وضع التجهيز حالياً. لا تدخل أي كلمة مرور أو رمز تحقق أو عبارة استرداد لمحفظتك.</p></div>
+<div class="field full"><button class="btn" type="submit">تجهيز طلب الشحن ←</button></div>
 </form>
-<div id="formResult" class="formresult" aria-live="polite"><b>تم تجهيز نص الطلب للمراجعة:</b><textarea id="requestText" readonly></textarea><div class="formactions"><button type="button" class="btn" id="copyRequest">نسخ الرسالة</button><button type="button" class="btn secondary" id="shareRequest">مشاركة الرسالة</button></div><p class="formhint" id="copyStatus">راجع البيانات قبل إرسالها. لم يتم إرسال طلب إلى المتجر.</p></div>
+<div id="formResult" class="form-result" aria-live="polite"><b>راجع رسالة الطلب:</b><textarea id="requestText" readonly></textarea><div class="form-actions"><button type="button" class="btn" id="copyRequest">نسخ الطلب</button><button type="button" class="btn ghost" id="shareRequest">مشاركة</button></div><p class="hint" id="copyStatus">لم يتم إرسال الطلب أو تسجيله بعد.</p></div>
+</div></div></section>
+<section id="how"><div class="section-title"><div><div class="kicker">بكل وضوح</div><h2>كيف تتم العملية؟</h2><p>خطوات بسيطة وشفافة من البداية حتى تأكيد الطلب.</p></div></div><div class="how">
+<div class="how-card"><strong>01</strong><h3>اختر التطبيق</h3><p>حدد الخدمة والباقة التي تريدها من قائمة التطبيقات.</p></div>
+<div class="how-card"><strong>02</strong><h3>أرسل التفاصيل</h3><p>اكتب UID والمنطقة المطلوبة، وراجع المعلومات قبل الإرسال.</p></div>
+<div class="how-card"><strong>03</strong><h3>تأكيد الطلب</h3><p>يتم تأكيد السعر والتوفر وطريقة الدفع عبر قناة المتجر المعتمدة قبل التنفيذ.</p></div>
 </div></section>
-<section id="usdt"><div class="section-head"><div><h2>USDT والشبكات</h2><p>معلومات تعريفية عن الشبكات فقط في هذه المرحلة.</p></div></div><div class="usdt">
-<div class="network"><h3>🟢 USDT — TRC20</h3><p>شبكة TRON. تأكد دائماً من اختيار الشبكة نفسها عند التحويل.</p><div class="status">الطلبات والتحويلات غير مفعّلة حالياً</div></div>
-<div class="network"><h3>🟡 USDT — BEP20</h3><p>شبكة BNB Smart Chain. لا ترسل أموالاً إلى أي عنوان غير موثّق.</p><div class="status">الطلبات والتحويلات غير مفعّلة حالياً</div></div>
-</div><div class="notice"><b>تنبيه:</b> لا ينفذ هذا الموقع بيعاً أو شراءً أو حفظاً للأصول المشفرة. أي خدمة مستقبلية مرتبطة بـUSDT لن تُفعّل قبل التحقق من المتطلبات القانونية والتنظيمية في تركيا واستخدام مزود مرخّص عند اللزوم.</div></section>
-
-<section id="how"><div class="section-head"><div><h2>كيف تطلب؟</h2><p>مسار طلب واضح قبل تفعيل الدفع الإلكتروني.</p></div></div><div class="steps"><div class="step"><div class="num">01</div><h3>اختر الخدمة</h3><p>حدد التطبيق والباقة ورقم الحساب المطلوب شحنه.</p></div><div class="step"><div class="num">02</div><h3>تحقق من السعر</h3><p>يتم تأكيد سعر المورد والتوفر والرسوم قبل اعتماد الطلب.</p></div><div class="step"><div class="num">03</div><h3>مراجعة الطلب</h3><p>يتم تأكيد الدفع والشحن يدوياً عبر قناة الدعم الرسمية بعد تجهيزها.</p></div></div></section>
+<section id="about"><div class="section-title"><div><div class="kicker">معلومات مهمة</div><h2>خدمات الأصول الرقمية</h2><p>معلومات عامة فقط في الوقت الحالي.</p></div></div><div class="crypto-grid"><div class="crypto-card"><b>USDT • TRC20</b><p>شبكة TRON. لا توجد حالياً خدمة استقبال أو تحويل عبر الموقع.</p></div><div class="crypto-card"><b>USDT • BEP20</b><p>شبكة BNB Smart Chain. لا توجد حالياً خدمة استقبال أو تحويل عبر الموقع.</p></div></div><div class="crypto-note">تنبيه: لا يتيح المتجر بيع أو شراء أو حفظ أو تحويل الأصول المشفرة، ولا يقبلها كوسيلة دفع حالياً. لن تُفعّل أي خدمة من هذا النوع قبل مراجعة المتطلبات القانونية والتنظيمية في تركيا.</div></section>
 </div></main>
-<footer><div class="wrap footerrow"><span>© <span id="year"></span> AHMED STORE</span><span>الأسعار والتوفر تخضع لتأكيد المورد قبل قبول أي طلب.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-
+<footer><div class="wrap footrow"><span>© <span id="year"></span> AHMED STORE. جميع الحقوق محفوظة.</span><span>السعر والتوفر يخضعان للتأكيد قبل اعتماد الطلب.</span></div></footer>
+<div class="mobile-order"><a class="btn" href="#order">اطلب شحنتك الآن</a></div>
 <script>
-const orderForm=document.getElementById("orderForm");
-const resultBox=document.getElementById("formResult");
-const requestText=document.getElementById("requestText");
-const copyStatus=document.getElementById("copyStatus");
-// اتركه فارغاً حتى تنشر Worker وتضبط ALLOWED_ORIGIN وADMIN_TOKEN على Cloudflare.
-const ORDER_API_URL = "";
-orderForm.addEventListener("submit",async function(event){
- event.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const payload={app:v("appName"),package:v("packageName"),uid:v("playerId"),region:v("region"),note:v("customerNote")};
- const lines=["طلب شحن جديد — AHMED STORE","التطبيق: "+payload.app,"الباقة: "+payload.package,"UID: "+payload.uid,"الدولة/المنطقة: "+(payload.region||"غير محددة"),"ملاحظات: "+(payload.note||"لا يوجد"),"يرجى تأكيد السعر والتوفر قبل الدفع."];
- requestText.value=lines.join("\n");
- resultBox.style.display="block";
+document.getElementById("year").textContent=new Date().getFullYear();
+const form=document.getElementById("orderForm"),result=document.getElementById("formResult"),requestText=document.getElementById("requestText"),copyStatus=document.getElementById("copyStatus");
+const ORDER_API_URL="";
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value.trim();
+ const data={app:val("appName"),package:val("packageName"),uid:val("playerId"),region:val("region"),note:val("customerNote")};
+ requestText.value=["طلب شحن جديد — AHMED STORE","التطبيق: "+data.app,"الباقة: "+data.package,"UID: "+data.uid,"الدولة: "+(data.region||"غير محددة"),"ملاحظات: "+(data.note||"لا يوجد")].join("\n");
+ result.style.display="block";
  if(ORDER_API_URL){
-  copyStatus.textContent="جارٍ إرسال الطلب إلى خادم المتجر...";
-  try{
-   const response=await fetch(ORDER_API_URL.replace(/\/$/,"")+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-   const data=await response.json();
-   if(!response.ok) throw new Error(data.error||"تعذر إرسال الطلب");
-   copyStatus.textContent="وصل طلبك إلى المتجر للمراجعة اليدوية. رقم الطلب: "+data.id+" — لم يتم استلام أي دفعة.";
-   document.getElementById("copyRequest").style.display="none";
-   document.getElementById("shareRequest").style.display="none";
-  }catch(error){copyStatus.textContent="لم نتمكن من إرسال الطلب إلى الخادم: "+error.message+". يمكنك نسخ النص والاحتفاظ به، ولم يتم تسجيل الطلب.";}
- }else{
-  copyStatus.textContent="النموذج غير مربوط بالخادم بعد. هذه مسودة فقط ولم يتم إرسال أو تسجيل الطلب.";
-  document.getElementById("copyRequest").style.display="";
-  document.getElementById("shareRequest").style.display="";
- }
- resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  copyStatus.textContent="جارٍ إرسال الطلب...";
+  try{const response=await fetch(ORDER_API_URL.replace(/\/$/,"")+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const out=await response.json();if(!response.ok)throw new Error(out.error||"تعذر الإرسال");copyStatus.textContent="تم تسجيل الطلب للمراجعة. رقم الطلب: "+out.id;document.getElementById("copyRequest").hidden=true;document.getElementById("shareRequest").hidden=true;}
+  catch(err){copyStatus.textContent="تعذر تسجيل الطلب: "+err.message+" — يمكنك نسخ المسودة، ولم يتم تأكيد استلامها.";}
+ }else{copyStatus.textContent="النموذج قيد الربط بالخادم؛ هذه مسودة فقط ولم يتم إرسالها إلى المتجر.";}
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
-document.getElementById("copyRequest").addEventListener("click",async function(){
- try{await navigator.clipboard.writeText(requestText.value);copyStatus.textContent="تم نسخ نص الطلب. أرسله بنفسك إلى قناة التواصل الرسمية.";}
- catch(e){requestText.focus();requestText.select();copyStatus.textContent="تعذر النسخ التلقائي؛ حدّد النص وانسخه يدوياً.";}
-});
-document.getElementById("shareRequest").addEventListener("click",async function(){
- if(navigator.share){try{await navigator.share({title:"طلب شحن — AHMED STORE",text:requestText.value});}catch(e){}}
- else{copyStatus.textContent="المشاركة غير متاحة في هذا المتصفح؛ استخدم زر نسخ الرسالة.";}
-});
+document.getElementById("copyRequest").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(requestText.value);copyStatus.textContent="تم نسخ المسودة. لم يتم إرسال الطلب إلى المتجر.";}catch(e){requestText.focus();requestText.select();copyStatus.textContent="حدد النص وانسخه يدوياً.";}});
+document.getElementById("shareRequest").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:"طلب شحن — AHMED STORE",text:requestText.value});}catch(e){}}else{copyStatus.textContent="المشاركة غير مدعومة في هذا المتصفح؛ انسخ النص يدوياً.";}});
+document.querySelectorAll("[data-app]").forEach(button=>button.addEventListener("click",()=>{document.getElementById("appName").value=button.dataset.app;document.getElementById("order").scrollIntoView({behavior:"smooth"});}));
 </script>
 </body></html>
